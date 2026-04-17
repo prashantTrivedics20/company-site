@@ -133,7 +133,7 @@ export default function RealProducts() {
                   onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
                   View Live Demo <i className="fa-solid fa-external-link" />
                 </a>
-                <a href="https://restaurent-qrcode.vercel.app/customer/67a0e0e0e0e0e0e0e0e0e0e0" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'transparent', color: 'var(--text)', padding: '14px 28px', borderRadius: 100, fontWeight: 700, fontSize: 15, border: '2px solid var(--b1)', transition: 'all 0.2s' }}
+                <a href="https://restaurent-qrcode.vercel.app/menu/6?restaurantId=jaymatadi" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'transparent', color: 'var(--text)', padding: '14px 28px', borderRadius: 100, fontWeight: 700, fontSize: 15, border: '2px solid var(--b1)', transition: 'all 0.2s' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = '#00d4aa'; e.currentTarget.style.color = '#00d4aa' }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--b1)'; e.currentTarget.style.color = 'var(--text)' }}>
                   Try as Customer <i className="fa-solid fa-user" />

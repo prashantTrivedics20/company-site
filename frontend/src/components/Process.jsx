@@ -1,3 +1,4 @@
+import React from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
@@ -24,8 +25,8 @@ export default function Process() {
 
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 0 }} className="process-row">
           {steps.map((s, i) => (
-            <>
-              <motion.div key={s.num} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.12 }}
+            <React.Fragment key={s.num}>
+              <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.12 }}
                 style={{ flex: 1, background: 'var(--card)', border: '1px solid var(--b1)', borderRadius: 20, padding: 28, textAlign: 'center', transition: 'all 0.3s' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = s.color + '44'; e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = `0 24px 60px ${s.color}15` }}
                 onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--b1)'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}>
@@ -41,7 +42,7 @@ export default function Process() {
                   </div>
                 </div>
               )}
-            </>
+            </React.Fragment>
           ))}
         </div>
       </div>

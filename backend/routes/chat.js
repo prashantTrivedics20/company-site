@@ -64,30 +64,36 @@ async function getAIReply(message) {
   }
 
   try {
-    // Use v1 API (not v1beta) with gemini-pro model
+    // Use v1beta API with gemini-1.5-flash model (faster and free)
     const response = await axios.post(
-      `https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
       {
-        contents: [{
-          parts: [{
-            text: `${COMPANY_CONTEXT}\n\nUser: ${message}\n\nAssistant:`
-          }]
-        }],
+        contents: [
+          {
+            parts: [
+              {
+                text: `${COMPANY_CONTEXT}\n\nUser: ${message}\n\nAssistant:`,
+              },
+            ],
+          },
+        ],
         generationConfig: {
           maxOutputTokens: 200,
           temperature: 0.7,
-        }
+        },
       },
       {
         headers: {
-          'Content-Type': 'application/json'
-        }
+          "Content-Type": "application/json",
+        },
       }
     );
 
     if (response.data?.candidates?.[0]?.content?.parts?.[0]?.text) {
-      const reply = response.data.candidates[0].content.parts[0].text;
-      console.log('✅ Gemini AI response received');
+      let reply = response.data.candidates[0].content.parts[0].text;
+      // Clean unwanted formatting
+      reply = reply.replace(/\n+/g, '\n').trim();
+      console.log('✅ Gemini AI response received:', reply);
       return reply;
     } else {
       throw new Error('Invalid response format');

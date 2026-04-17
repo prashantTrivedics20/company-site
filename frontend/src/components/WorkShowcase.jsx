@@ -39,7 +39,18 @@ function ChatbotDemo() {
         {msgs.map((m, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: m.role === 'user' ? 'row-reverse' : 'row', alignItems: 'flex-start', gap: 8 }}>
             {m.role === 'bot' && <span style={{ fontSize: 16, flexShrink: 0, marginTop: 2 }}>🤖</span>}
-            <span style={{ padding: '9px 13px', borderRadius: 12, fontSize: 13, lineHeight: 1.5, maxWidth: '80%', background: m.role === 'bot' ? 'var(--card2)' : 'linear-gradient(135deg,#ff6b00,#ffb800)', color: '#fff', borderRadius: m.role === 'bot' ? '4px 12px 12px 12px' : '12px 4px 12px 12px' }}>{m.text}</span>
+            <span style={{ 
+              padding: '9px 13px', 
+              borderRadius: 12, 
+              fontSize: '13px', 
+              lineHeight: 1.5, 
+              maxWidth: '80%', 
+              background: m.role === 'bot' ? 'var(--card2)' : 'linear-gradient(135deg,#ff6b00,#ffb800)', 
+              color: m.role === 'bot' ? 'var(--text)' : '#fff',
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word',
+              fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Color Emoji", sans-serif'
+            }}>{m.text}</span>
           </div>
         ))}
       </div>
