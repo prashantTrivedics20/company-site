@@ -63,7 +63,7 @@ export default function Contact() {
             </div>
 
             <div style={{ display: 'flex', gap: 10 }}>
-              {[['💼','https://linkedin.com'],['📸','#'],['🐦','#'],['💻','#']].map(([ic, href]) => (
+              {[['💼','https://www.linkedin.com/in/prashant-trivedi-66956b219/'],['📸','#'],['🐦','#'],['💻','#']].map(([ic, href]) => (
                 <a key={ic} href={href} target="_blank" rel="noreferrer" style={{ width: 40, height: 40, background: 'var(--card)', border: '1px solid var(--b1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, transition: 'all 0.2s' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,107,0,0.4)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--b1)'; e.currentTarget.style.transform = 'translateY(0)' }}>{ic}</a>

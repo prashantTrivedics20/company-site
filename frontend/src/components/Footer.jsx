@@ -12,7 +12,7 @@ export default function Footer() {
             </div>
             <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.7, maxWidth: 280, marginBottom: 20 }}>Building AI-powered software and scalable systems that help businesses grow.</p>
             <div style={{ display: 'flex', gap: 8 }}>
-              {[['💼','https://linkedin.com'],['🐦','#'],['📧','mailto:prashant.trivedi07991@gmail.com']].map(([ic, href]) => (
+              {[['💼','https://www.linkedin.com/in/prashant-trivedi-66956b219/'],['🐦','#'],['📧','mailto:prashant.trivedi07991@gmail.com']].map(([ic, href]) => (
                 <a key={ic} href={href} target="_blank" rel="noreferrer" className="btn btn-secondary" style={{ width: 36, height: 36, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>
                   {ic}
                 </a>

@@ -56,7 +56,7 @@ export default function Founder() {
               {[
                 { icon: '📧', label: 'prashant.trivedi07991@gmail.com', href: 'mailto:prashant.trivedi07991@gmail.com' },
                 { icon: '📞', label: '+91 7991 666 248', href: 'tel:+917991666248' },
-                { icon: '💼', label: 'LinkedIn Profile', href: 'https://linkedin.com/in/prashant-trivedi' },
+                { icon: '💼', label: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/prashant-trivedi-66956b219/' },
                 { icon: '🚀', label: 'View Live Projects', href: '#work' },
               ].map(l => (
                 <a key={l.label} href={l.href} target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'var(--text2)', padding: '10px 14px', background: 'var(--card)', border: '1px solid var(--b1)', borderRadius: 10, transition: 'all 0.2s', wordBreak: 'break-all' }}
