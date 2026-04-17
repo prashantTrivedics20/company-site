@@ -62,7 +62,7 @@ function CounterAd() {
       {targets.map((_, i) => (
         <div key={i} style={{ textAlign: 'center', padding: '16px', background: 'var(--bg3)', borderRadius: 14, border: `1px solid ${colors[i]}22` }}>
           <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 36, fontWeight: 800, background: `linear-gradient(135deg,${colors[i]},${colors[(i+1)%4]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', display: 'inline-block' }}>
-            {counts[i]}{i === 0 ? '+' : i === 1 ? '%' : i === 2 ? 'x' : '+'}
+            {counts[i]}{i === 0 ? '+' : i === 1 ? '+' : i === 2 ? 'x' : '+'}
           </div>
           <div style={{ fontSize: 12, color: 'var(--text2)', fontWeight: 600, marginTop: 4 }}>{labels[i]}</div>
         </div>
