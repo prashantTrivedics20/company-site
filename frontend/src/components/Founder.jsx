@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
 const highlights = [
-  { icon: '💼', val: '2+ Years', label: 'Professional Engineering', color: '#ff6b00' },
+  { icon: '💼', val: '1.7 Years', label: 'Professional Engineering', color: '#ff6b00' },
   { icon: '🚀', val: '5+ Products', label: 'Live in Production', color: '#ffb800' },
   { icon: '🤖', val: 'AI Expert', label: 'LangChain · LangGraph · GPT-4', color: '#ff4d6d' },
   { icon: '🎓', val: 'B.Tech (AI/ML)', label: 'GLA University, Mathura', color: '#00d4aa' },
@@ -74,13 +74,13 @@ export default function Founder() {
             <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 28, fontWeight: 800, marginBottom: 8 }}>Prashant Kumar Trivedi</h3>
             <p style={{ fontSize: 14, color: '#ff6b00', fontWeight: 600, marginBottom: 20 }}>Founder & Lead Engineer · Nexaura Tech</p>
             <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.8, marginBottom: 16 }}>
-              As a <strong style={{ color: 'var(--text)' }}>Software Engineer with 2+ years of professional experience</strong>, I've designed and built <strong style={{ color: 'var(--text)' }}>scalable backend systems</strong> that power global healthcare and logistics platforms at <strong style={{ color: 'var(--text)' }}>Ksolves India Limited</strong>.
+              As a <strong style={{ color: 'var(--text)' }}>Software Engineer with 1.7 years of professional experience</strong>, I've designed and built <strong style={{ color: 'var(--text)' }}>scalable backend systems</strong> that power global diagnostic tool platforms and data processing systems at <strong style={{ color: 'var(--text)' }}>Ksolves India Limited</strong>.
             </p>
             <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.8, marginBottom: 16 }}>
-              My expertise lies in <strong style={{ color: 'var(--text)' }}>architecting robust APIs</strong>, <strong style={{ color: 'var(--text)' }}>integrating third-party services</strong> (Crelio Health, ShipHero, Twilio, Fax APIs), and <strong style={{ color: 'var(--text)' }}>automating complex workflows</strong> that reduce manual effort by up to 50%.
+              My expertise lies in <strong style={{ color: 'var(--text)' }}>architecting robust RESTful APIs</strong>, <strong style={{ color: 'var(--text)' }}>integrating third-party services</strong> (Crelio Health, ShipHero, MyLabBox, Twilio, Fax APIs), and <strong style={{ color: 'var(--text)' }}>implementing Redis-based queue management</strong> for asynchronous task processing and improved scalability.
             </p>
             <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.8, marginBottom: 28 }}>
-              I've also pioneered <strong style={{ color: 'var(--text)' }}>AI integrations</strong> using LangChain, LangGraph, and GPT-4 to build intelligent automation systems. At Nexaura Tech, I bring this same production-grade engineering rigor to every project — delivering <strong style={{ color: 'var(--text)' }}>5+ live products</strong> serving real customers worldwide.
+              I've also pioneered <strong style={{ color: 'var(--text)' }}>Python-based data processing solutions</strong> using FastAPI, worked on <strong style={{ color: 'var(--text)' }}>geospatial data analysis</strong> with QGIS, and built <strong style={{ color: 'var(--text)' }}>AI integrations</strong> using LangChain, LangGraph, and GPT-4. At Nexaura Tech, I bring this same production-grade engineering rigor to every project — delivering <strong style={{ color: 'var(--text)' }}>5+ live products</strong> serving real customers worldwide.
             </p>
 
             {/* Highlights */}
@@ -101,21 +101,54 @@ export default function Founder() {
               <div style={{ paddingLeft: 8 }}>
                 <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Software Engineer</div>
                 <div style={{ fontSize: 14, fontWeight: 600, background: 'linear-gradient(135deg,#ff6b00,#ffb800)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: 4, display: 'inline-block' }}>Ksolves India Limited</div>
-                <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 16 }}>Mar 2024 – Mar 2026 · Full-time</div>
-                <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {[
-                    'Designed & built scalable backend systems with Node.js, Express.js & TypeScript for global diagnostic platforms',
-                    'Integrated 10+ third-party APIs (Crelio Health, ShipHero, Twilio, Fax) — automated workflows & improved efficiency by 35%',
-                    'Implemented AI-powered automation using LangChain, LangGraph & GPT-4 for intelligent workflow processing',
-                    'Architected Redis queue processing system — reduced background task delays by 40%',
-                    'Designed MySQL & MongoDB schemas serving millions of requests — reduced query latency by 25%',
-                    'Secured 100+ REST API endpoints with JWT authentication & role-based access control'
-                  ].map(p => (
-                    <li key={p} style={{ fontSize: 13, color: 'var(--text2)', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.6 }}>
-                      <span style={{ color: '#00d4aa', fontSize: 11, marginTop: 4, flexShrink: 0 }}>✓</span>{p}
-                    </li>
-                  ))}
-                </ul>
+                <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 16 }}>Sep 2024 – Mar 2026 · 1 yr 7 mos · Full-time</div>
+                
+                {/* Backend Development */}
+                <div style={{ marginBottom: 20 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 10 }}>Backend Development & API Integration:</div>
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {[
+                      'Designed & developed scalable RESTful APIs with Node.js, Express.js & TypeScript for Global Diagnostic Tool platform',
+                      'Integrated 5+ third-party APIs (Crelio Health, ShipHero, MyLabBox, Twilio, Fax) for lab operations & order management',
+                      'Implemented Redis-based queue management for asynchronous tasks — improved scalability & reliability',
+                      'Developed webhooks and automated workflows to process real-time updates from external systems',
+                      'Created cron jobs & background services for order synchronization, status updates, and scheduled operations',
+                      'Designed & optimized MySQL & MongoDB schemas — enhanced performance & scalability',
+                      'Implemented JWT authentication, request validation, and secure API architecture',
+                      'Created & maintained Swagger API documentation for standardized API specifications'
+                    ].map(p => (
+                      <li key={p} style={{ fontSize: 13, color: 'var(--text2)', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.6 }}>
+                        <span style={{ color: '#00d4aa', fontSize: 11, marginTop: 4, flexShrink: 0 }}>✓</span>{p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Python Projects */}
+                <div style={{ marginBottom: 20 }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 10 }}>Python Development & Data Processing:</div>
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {[
+                      'LCF Project: Built FastAPI services for data processing & backend tasks',
+                      'Extracted structured data from PDFs using pdfplumber and Python libraries',
+                      'Optimized PDF parsing workflows for better efficiency and accuracy',
+                      'LightBox Project: Worked on county-level geospatial data analysis with QGIS',
+                      'Analyzed parcel and assessment data updates across counties',
+                      'Performed SQL operations to maintain county datasets & ensure data synchronization'
+                    ].map(p => (
+                      <li key={p} style={{ fontSize: 13, color: 'var(--text2)', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.6 }}>
+                        <span style={{ color: '#ffb800', fontSize: 11, marginTop: 4, flexShrink: 0 }}>✓</span>{p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Collaboration */}
+                <div style={{ background: 'rgba(0,212,170,0.08)', border: '1px solid rgba(0,212,170,0.2)', borderRadius: 10, padding: 12 }}>
+                  <div style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.6 }}>
+                    <strong style={{ color: '#00d4aa' }}>Collaboration:</strong> Worked with cross-functional teams including frontend developers and QA engineers to deliver scalable production-ready features.
+                  </div>
+                </div>
               </div>
             </div>
 
