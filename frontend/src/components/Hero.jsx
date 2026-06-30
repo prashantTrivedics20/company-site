@@ -32,8 +32,8 @@ export default function Hero() {
             <a href="#contact" className="btn btn-primary" style={{ padding: '12px 32px', fontSize: 15, fontWeight: 500 }}>
               Get started
             </a>
-            <a href="https://restaurent-qrcode.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '12px 32px', fontSize: 15, fontWeight: 500 }}>
-              View live product
+            <a href="https://prashant-dev-eight.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '12px 32px', fontSize: 15, fontWeight: 500 }}>
+              View portfolio
             </a>
           </motion.div>
 
