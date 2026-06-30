@@ -5,7 +5,7 @@ const highlights = [
   { icon: '💼', val: '2+ Years', label: 'Professional Engineering', color: '#ff6b00' },
   { icon: '🚀', val: '5+ Products', label: 'Live in Production', color: '#ffb800' },
   { icon: '🤖', val: 'AI Expert', label: 'LangChain · LangGraph · GPT-4', color: '#ff4d6d' },
-  { icon: '🎓', val: 'B.E. CS', label: 'GLA University, Mathura', color: '#00d4aa' },
+  { icon: '🎓', val: 'B.Tech (AI/ML)', label: 'GLA University, Mathura', color: '#00d4aa' },
 ]
 
 const achievements = [
@@ -31,7 +31,7 @@ export default function Founder() {
 
         <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: 60, alignItems: 'start' }} className="founder-grid">
           {/* Left */}
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.2 }} style={{ position: 'sticky', top: 100 }}>
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.2 }} className="founder-left">
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginBottom: 28 }}>
               {/* Photo - Replace /images/prashant.jpg with your actual photo */}
               <div style={{ width: 140, height: 140, borderRadius: '50%', overflow: 'hidden', border: '4px solid rgba(255,107,0,0.3)', boxShadow: '0 8px 32px rgba(255,107,0,0.25)', position: 'relative' }}>
@@ -138,7 +138,11 @@ export default function Founder() {
       </div>
       <style>{`
         @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-        @media(max-width:900px){.founder-grid{grid-template-columns:1fr!important}}
+        .founder-left{position:sticky;top:100px}
+        @media(max-width:900px){
+          .founder-grid{grid-template-columns:1fr!important}
+          .founder-left{position:relative!important;top:0!important;margin-bottom:40px}
+        }
       `}</style>
     </section>
   )

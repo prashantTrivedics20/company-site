@@ -202,16 +202,36 @@ export default function RealProducts() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }} className="products-grid">
           {[
             {
+              name: 'NexaAura AI Interview Prep',
+              desc: 'AI-powered interview practice platform with real-time feedback and progress tracking. Trusted by 2,000+ professionals.',
+              status: 'Live',
+              color: '#00d4aa',
+              url: 'https://nexa-prep-ai-interviews.vercel.app/',
+              features: ['AI Mock Interviews', 'Real-time Feedback', 'Progress Tracking', '2,000+ Users']
+            },
+            {
+              name: 'Nexa Doc Hub',
+              desc: 'Document library management system with smart search, secure storage, and cloud access. 50K+ documents, 10K+ users.',
+              status: 'Live',
+              color: '#00d4aa',
+              url: 'https://nexaaura-doc-hub.vercel.app/',
+              features: ['Smart Search', 'Secure Storage', 'Organized Library', 'Cloud Access']
+            },
+            {
               name: 'E-commerce Platform',
               desc: 'Full-featured online store with payment gateway integration',
               status: 'In Development',
-              color: '#ffb800'
+              color: '#ffb800',
+              url: null,
+              features: []
             },
             {
               name: 'AI Chatbot System',
               desc: 'Intelligent customer support automation for businesses',
               status: 'Beta Testing',
-              color: '#00d4aa'
+              color: '#ff4d6d',
+              url: null,
+              features: []
             }
           ].map((product, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3 + i * 0.1 }}
@@ -219,12 +239,36 @@ export default function RealProducts() {
               onMouseEnter={e => { e.currentTarget.style.borderColor = product.color + '44'; e.currentTarget.style.transform = 'translateY(-4px)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--b1)'; e.currentTarget.style.transform = 'translateY(0)' }}>
               
-              <div style={{ display: 'inline-block', background: product.color + '18', color: product.color, fontSize: 11, fontWeight: 700, padding: '6px 12px', borderRadius: 100, marginBottom: 16 }}>
-                {product.status}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+                <div style={{ display: 'inline-block', background: product.color + '18', color: product.color, fontSize: 11, fontWeight: 700, padding: '6px 12px', borderRadius: 100 }}>
+                  {product.status}
+                </div>
+                {product.status === 'Live' && (
+                  <span style={{ width: 8, height: 8, background: product.color, borderRadius: '50%', animation: 'blink 2s infinite' }} />
+                )}
               </div>
               
               <h4 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 20, fontWeight: 700, marginBottom: 10 }}>{product.name}</h4>
-              <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6 }}>{product.desc}</p>
+              <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, marginBottom: 16 }}>{product.desc}</p>
+              
+              {product.features.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+                  {product.features.map(feature => (
+                    <span key={feature} style={{ fontSize: 11, background: 'var(--bg2)', color: 'var(--text3)', padding: '4px 10px', borderRadius: 100, fontWeight: 600 }}>
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+              )}
+              
+              {product.url && (
+                <a href={product.url} target="_blank" rel="noopener noreferrer" 
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: product.color, fontSize: 14, fontWeight: 600, marginTop: 12, transition: 'gap 0.2s' }}
+                  onMouseEnter={e => e.currentTarget.style.gap = '12px'}
+                  onMouseLeave={e => e.currentTarget.style.gap = '8px'}>
+                  View Live →
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
