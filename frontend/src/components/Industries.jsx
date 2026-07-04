@@ -29,6 +29,21 @@ export default function Industries() {
       name: 'Finance',
       image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop',
       description: 'Secure financial solutions with advanced security features'
+    },
+    {
+      name: 'AI Automation',
+      image: 'https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=800&h=600&fit=crop',
+      description: 'Intelligent automation powered by AI to streamline workflows and boost efficiency'
+    },
+    {
+      name: 'Agentic AI',
+      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop',
+      description: 'Autonomous AI agents that make decisions and take actions to achieve business goals'
+    },
+    {
+      name: 'EdTech',
+      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&h=600&fit=crop',
+      description: 'Transform education with AI-powered learning platforms and smart solutions'
     }
   ]
 
