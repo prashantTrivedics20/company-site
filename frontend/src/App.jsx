@@ -6,6 +6,7 @@ import About from './components/About'
 import Services from './components/Services'
 import WorkShowcase from './components/WorkShowcase'
 import RealProducts from './components/RealProducts'
+import Industries from './components/Industries'
 import TechStack from './components/TechStack'
 import Pricing from './components/Pricing'
 import Founder from './components/Founder'
@@ -29,6 +30,7 @@ export default function App() {
       <Services />
       <AnimatedAd />
       <RealProducts />
+      <Industries />
       <WorkShowcase />
       <TechStack />
       <Pricing />

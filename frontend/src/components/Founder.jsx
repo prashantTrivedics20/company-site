@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
 const highlights = [
-  { icon: '💼', val: '1.7 Years', label: 'Professional Engineering', color: '#ff6b00' },
+  { icon: '💼', val: '2+ Years', label: 'Professional Engineering', color: '#ff6b00' },
   { icon: '🚀', val: '5+ Products', label: 'Live in Production', color: '#ffb800' },
   { icon: '🤖', val: 'AI Expert', label: 'LangChain · LangGraph · GPT-4', color: '#ff4d6d' },
   { icon: '🎓', val: 'B.Tech (AI/ML)', label: 'GLA University, Mathura', color: '#00d4aa' },
@@ -74,7 +74,7 @@ export default function Founder() {
             <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 28, fontWeight: 800, marginBottom: 8 }}>Prashant Kumar Trivedi</h3>
             <p style={{ fontSize: 14, color: '#ff6b00', fontWeight: 600, marginBottom: 20 }}>Founder & Lead Engineer · Nexaura Tech</p>
             <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.8, marginBottom: 16 }}>
-              As a <strong style={{ color: 'var(--text)' }}>Software Engineer with 1.7 years of professional experience</strong>, I've designed and built <strong style={{ color: 'var(--text)' }}>scalable backend systems</strong> that power global diagnostic tool platforms and data processing systems at <strong style={{ color: 'var(--text)' }}>Ksolves India Limited</strong>.
+              As a <strong style={{ color: 'var(--text)' }}>Software Engineer with 2+ years of professional experience</strong>, I've designed and built <strong style={{ color: 'var(--text)' }}>scalable backend systems</strong> that power global diagnostic tool platforms and data processing systems at <strong style={{ color: 'var(--text)' }}>Ksolves India Limited</strong>.
             </p>
             <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.8, marginBottom: 16 }}>
               My expertise lies in <strong style={{ color: 'var(--text)' }}>architecting robust RESTful APIs</strong>, <strong style={{ color: 'var(--text)' }}>integrating third-party services</strong> (Crelio Health, ShipHero, MyLabBox, Twilio, Fax APIs), and <strong style={{ color: 'var(--text)' }}>implementing Redis-based queue management</strong> for asynchronous task processing and improved scalability.

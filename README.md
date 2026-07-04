@@ -72,6 +72,7 @@ NODE_ENV=development
 ✅ Intelligent, context-aware responses
 ✅ Lead capture & email notifications
 ✅ Contact form with validation
+✅ Industries showcase with real images from Unsplash
 ✅ Responsive design
 ✅ Professional UI with unique design
 ✅ Fast performance
@@ -91,6 +92,19 @@ NODE_ENV=development
 - Google Gemini AI
 - Nodemailer
 - Rate limiting & security
+
+## Industries Section
+
+The website includes a beautiful "Across Industries" section showcasing 5 key sectors:
+- 🗼 **Telecom** - Communication infrastructure
+- ⚕️ **Healthcare** - Medical technology solutions
+- 🛒 **E-Commerce** - Online shopping platforms
+- 🎮 **Entertainment** - VR/AR and streaming tech
+- 💰 **Finance** - Financial technology solutions
+
+All images are professionally sourced from Unsplash (free for commercial use).
+
+**Customization Guide**: See `INDUSTRY-IMAGES-INFO.md` for detailed instructions on changing images.
 
 ## Support
 
