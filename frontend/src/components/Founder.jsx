@@ -95,13 +95,18 @@ export default function Founder() {
               ))}
             </div>
 
-            {/* Experience card */}
-            <div style={{ background: 'var(--card)', border: '1px solid rgba(255,107,0,0.3)', borderRadius: 16, padding: 28, position: 'relative', overflow: 'hidden', marginBottom: 28 }}>
-              <div style={{ position: 'absolute', top: 0, left: 0, width: 4, height: '100%', background: 'linear-gradient(135deg,#ff6b00,#ffb800)' }} />
-              <div style={{ paddingLeft: 8 }}>
-                <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Software Engineer</div>
-                <div style={{ fontSize: 14, fontWeight: 600, background: 'linear-gradient(135deg,#ff6b00,#ffb800)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: 4, display: 'inline-block' }}>Ksolves India Limited</div>
-                <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 16 }}>Sep 2024 – Mar 2026 · 1 yr 7 mos · Full-time</div>
+            {/* Professional Experience */}
+            <div style={{ marginBottom: 28 }}>
+              <h4 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 20, fontWeight: 700, marginBottom: 20 }}>Professional Experience</h4>
+              
+              {/* Ksolves - Full-time */}
+              <div style={{ background: 'var(--card)', border: '1px solid rgba(255,107,0,0.3)', borderRadius: 16, padding: 28, position: 'relative', overflow: 'hidden', marginBottom: 20 }}>
+                <div style={{ position: 'absolute', top: 0, left: 0, width: 4, height: '100%', background: 'linear-gradient(135deg,#ff6b00,#ffb800)' }} />
+                <div style={{ paddingLeft: 8 }}>
+                  <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Software Engineer</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, background: 'linear-gradient(135deg,#ff6b00,#ffb800)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: 4, display: 'inline-block' }}>Ksolves India Limited</div>
+                  <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 4 }}>Sep 2024 – Mar 2026 · 1 yr 7 mos · Full-time</div>
+                  <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 16 }}>📍 Noida · On-site</div>
                 
                 {/* Backend Development */}
                 <div style={{ marginBottom: 20 }}>
@@ -143,10 +148,60 @@ export default function Founder() {
                   </ul>
                 </div>
 
-                {/* Collaboration */}
-                <div style={{ background: 'rgba(0,212,170,0.08)', border: '1px solid rgba(0,212,170,0.2)', borderRadius: 10, padding: 12 }}>
-                  <div style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.6 }}>
-                    <strong style={{ color: '#00d4aa' }}>Collaboration:</strong> Worked with cross-functional teams including frontend developers and QA engineers to deliver scalable production-ready features.
+                  {/* Collaboration */}
+                  <div style={{ background: 'rgba(0,212,170,0.08)', border: '1px solid rgba(0,212,170,0.2)', borderRadius: 10, padding: 12 }}>
+                    <div style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.6 }}>
+                      <strong style={{ color: '#00d4aa' }}>Collaboration:</strong> Worked with cross-functional teams including frontend developers and QA engineers to deliver scalable production-ready features.
+                    </div>
+                  </div>
+
+                  {/* Skills */}
+                  <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {['AWS', 'GraphQL', 'Node.js', 'Express.js', 'TypeScript', 'Python', 'FastAPI', 'Redis', 'MySQL', 'MongoDB'].map(skill => (
+                      <span key={skill} style={{ background: 'rgba(255,107,0,0.1)', border: '1px solid rgba(255,107,0,0.2)', color: '#ff6b00', fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 100 }}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Ksolves - Internship */}
+              <div style={{ background: 'var(--card)', border: '1px solid rgba(0,212,170,0.3)', borderRadius: 16, padding: 28, position: 'relative', overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', top: 0, left: 0, width: 4, height: '100%', background: 'linear-gradient(135deg,#00d4aa,#00b894)' }} />
+                <div style={{ paddingLeft: 8 }}>
+                  <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Software Developer Intern</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, background: 'linear-gradient(135deg,#00d4aa,#00b894)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', marginBottom: 4, display: 'inline-block' }}>Ksolves India Limited</div>
+                  <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 4 }}>Mar 2024 – Sep 2024 · 7 mos · Internship</div>
+                  <div style={{ fontSize: 12, color: 'var(--text3)', marginBottom: 16 }}>📍 Noida · On-site</div>
+                  
+                  {/* Internship Highlights */}
+                  <div style={{ marginBottom: 16 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)', marginBottom: 10 }}>Key Contributions:</div>
+                    <ul style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      {[
+                        'Built RESTful APIs using Node.js, Express.js, and TypeScript for production applications',
+                        'Worked on database design and optimization with PostgreSQL and MongoDB',
+                        'Integrated third-party APIs and services for enhanced functionality',
+                        'Implemented authentication and authorization using JWT tokens',
+                        'Collaborated with senior engineers on full-stack development projects',
+                        'Participated in code reviews and agile development processes',
+                        'Gained hands-on experience with cloud services and deployment workflows'
+                      ].map(p => (
+                        <li key={p} style={{ fontSize: 13, color: 'var(--text2)', display: 'flex', alignItems: 'flex-start', gap: 8, lineHeight: 1.6 }}>
+                          <span style={{ color: '#00d4aa', fontSize: 11, marginTop: 4, flexShrink: 0 }}>✓</span>{p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Skills */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {['PostgreSQL', 'MongoDB', 'Node.js', 'Express.js', 'TypeScript', 'REST APIs', 'JWT Auth', 'Git', 'Agile'].map(skill => (
+                      <span key={skill} style={{ background: 'rgba(0,212,170,0.1)', border: '1px solid rgba(0,212,170,0.2)', color: '#00d4aa', fontSize: 11, fontWeight: 600, padding: '4px 10px', borderRadius: 100 }}>
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

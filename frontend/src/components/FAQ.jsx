@@ -18,30 +18,30 @@ export default function FAQ() {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
 
   return (
-    <section id="faq" style={{ padding: '100px 24px', background: 'var(--bg2)', position: 'relative', zIndex: 1 }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <motion.div ref={ref} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} style={{ marginBottom: 56 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,77,109,0.08)', border: '1px solid rgba(255,77,109,0.2)', padding: '6px 16px', borderRadius: 100, fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: '#ff4d6d', marginBottom: 16 }}>
-            <span style={{ width: 6, height: 6, background: '#ff4d6d', borderRadius: '50%' }} /> FAQ
+    <section id="faq" style={{ padding: '80px 0', background: 'var(--bg2)' }}>
+      <div className="container">
+        <motion.div ref={ref} initial={{ opacity: 0, y: 16 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.3 }} style={{ maxWidth: 720, marginBottom: 40 }}>
+          <div style={{ fontSize: 11, fontWeight: 500, color: 'var(--primary)', marginBottom: 8, letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+            FAQ
           </div>
-          <h2 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 'clamp(28px,4vw,46px)', fontWeight: 800 }}>
-            Frequently Asked <span style={{ background: 'linear-gradient(135deg,#ff4d6d,#ffb800)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', display: 'inline-block' }}>Questions</span>
+          <h2 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 500, marginBottom: 12, lineHeight: 1.2 }}>
+            Frequently asked questions
           </h2>
         </motion.div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 14 }} className="faq-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 12 }} className="faq-grid">
           {faqs.map((f, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.06 }}
-              style={{ background: 'var(--card)', border: `1px solid ${open === i ? 'rgba(255,107,0,0.3)' : 'var(--b1)'}`, borderRadius: 14, overflow: 'hidden', transition: 'border-color 0.2s' }}>
+            <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.03, duration: 0.3 }}
+              className="card" style={{ padding: 0, overflow: 'hidden', transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)', border: open === i ? '1px solid var(--primary)' : '1px solid var(--border)' }}>
               <button onClick={() => setOpen(open === i ? null : i)}
-                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '18px 22px', background: 'none', border: 'none', color: 'var(--text)', fontSize: 15, fontWeight: 600, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit' }}>
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '16px 20px', background: 'none', border: 'none', color: 'var(--text)', fontSize: 14, fontWeight: 500, cursor: 'pointer', textAlign: 'left', fontFamily: 'inherit' }}>
                 {f.q}
-                <span style={{ color: '#ff6b00', flexShrink: 0, fontSize: 18, transition: 'transform 0.3s', transform: open === i ? 'rotate(45deg)' : 'rotate(0)' }}>+</span>
+                <span style={{ color: 'var(--primary)', flexShrink: 0, fontSize: 14, transition: 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1)', transform: open === i ? 'rotate(180deg)' : 'rotate(0)' }}>▼</span>
               </button>
               <AnimatePresence>
                 {open === i && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <p style={{ padding: '0 22px 18px', fontSize: 14, color: 'var(--text2)', lineHeight: 1.75 }}>{f.a}</p>
+                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }}>
+                    <p style={{ padding: '0 20px 16px', fontSize: 14, color: 'var(--text2)', lineHeight: 1.6 }}>{f.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>

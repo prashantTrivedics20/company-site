@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries Section Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0f1c;
+            color: #eef0f8;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,107,0,0.08);
+            border: 1px solid rgba(255,107,0,0.2);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ff6b00;
+            margin-bottom: 16px;
+        }
+        
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #00d4aa;
+            border-radius: 50%;
+        }
+        
+        h1 {
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ff6b00, #ffb800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .description {
+            font-size: 16px;
+            color: #8b92b8;
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.75;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .card {
+            background: #151b2e;
+            border: 1px solid #1f2638;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            border-color: rgba(255,107,0,0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 48px rgba(255,107,0,0.15);
+        }
+        
+        .image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a1c, #2a2a2c);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+        
+        .card h3 {
+            position: absolute;
+            bottom: 16px;
+            left: 20px;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .content {
+            padding: 24px;
+        }
+        
+        .content p {
+            font-size: 14px;
+            color: #8b92b8;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .info {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255,107,0,0.05);
+            border: 1px solid rgba(255,107,0,0.2);
+            border-radius: 12px;
+        }
+        
+        .info h2 {
+            color: #ff6b00;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            color: #8b92b8;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">
+                <span class="dot"></span>
+                Industries We Serve
+            </div>
+            
+            <h1>
+                Solutions <span class="gradient-text">Across Industries</span>
+            </h1>
+            
+            <p class="description">
+                We deliver tailored solutions for diverse sectors, each designed to solve real-world challenges and drive business growth.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&h=600&fit=crop" alt="Telecom">
+                    <div class="overlay"></div>
+                    <h3>Telecom</h3>
+                </div>
+                <div class="content">
+                    <p>Connect the world with cutting-edge telecommunication solutions</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&h=600&fit=crop" alt="Healthcare">
+                    <div class="overlay"></div>
+                    <h3>Healthcare</h3>
+                </div>
+                <div class="content">
+                    <p>Transform patient care with innovative healthcare technology</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&h=600&fit=crop" alt="E-Commerce">
+                    <div class="overlay"></div>
+                    <h3>E-Commerce</h3>
+                </div>
+                <div class="content">
+                    <p>Build seamless shopping experiences that actually operates</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=800&h=600&fit=crop" alt="Entertainment">
+                    <div class="overlay"></div>
+                    <h3>Entertainment</h3>
+                </div>
+                <div class="content">
+                    <p>Create engaging entertainment platforms for modern audiences</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop" alt="Finance">
+                    <div class="overlay"></div>
+                    <h3>Finance</h3>
+                </div>
+                <div class="content">
+                    <p>Secure financial solutions with advanced security features</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info">
+            <h2>✅ Preview of Your Industries Section</h2>
+            <p>
+                This is how your Industries section will look on the website!<br>
+                <strong>Hover over cards to see the animations.</strong><br><br>
+                All images are loaded from Unsplash's CDN with real professional photography.<br>
+                The actual component on your site includes Framer Motion animations for even smoother effects.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

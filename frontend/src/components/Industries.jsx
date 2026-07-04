@@ -33,86 +33,81 @@ export default function Industries() {
   ]
 
   return (
-    <section style={{ padding: '100px 24px', background: 'var(--bg)', position: 'relative', zIndex: 1 }}>
+    <section style={{ padding: '80px 24px', background: 'var(--bg)' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        {/* Section Header */}
+        {/* Section Header - Clean & Professional */}
         <motion.div 
           ref={ref} 
-          initial={{ opacity: 0, y: 30 }} 
+          initial={{ opacity: 0, y: 20 }} 
           animate={inView ? { opacity: 1, y: 0 } : {}} 
-          style={{ marginBottom: 56, textAlign: 'center' }}
+          transition={{ duration: 0.5 }}
+          style={{ marginBottom: 48, textAlign: 'center' }}
         >
           <div style={{ 
             display: 'inline-flex', 
             alignItems: 'center', 
             gap: 8, 
-            background: 'rgba(255,107,0,0.08)', 
-            border: '1px solid rgba(255,107,0,0.2)', 
+            background: 'var(--bg2)', 
             padding: '6px 16px', 
             borderRadius: 100, 
-            fontSize: 11, 
-            fontWeight: 700, 
-            letterSpacing: 2, 
-            textTransform: 'uppercase', 
-            color: '#ff6b00', 
-            marginBottom: 16 
+            fontSize: 12, 
+            fontWeight: 500, 
+            color: 'var(--text2)', 
+            marginBottom: 16,
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px'
           }}>
-            <span style={{ width: 6, height: 6, background: '#00d4aa', borderRadius: '50%' }} /> 
+            <span style={{ width: 6, height: 6, background: 'var(--primary)', borderRadius: '50%' }} /> 
             Industries We Serve
           </div>
           
           <h2 style={{ 
-            fontFamily: "'Space Grotesk',sans-serif", 
-            fontSize: 'clamp(28px,4vw,46px)', 
-            fontWeight: 800, 
-            marginBottom: 16 
+            fontSize: 'clamp(32px, 4vw, 48px)', 
+            fontWeight: 400, 
+            marginBottom: 16,
+            color: 'var(--text)',
+            letterSpacing: '-0.5px'
           }}>
-            Solutions <span style={{ 
-              background: 'linear-gradient(135deg,#ff6b00,#ffb800)', 
-              WebkitBackgroundClip: 'text', 
-              WebkitTextFillColor: 'transparent', 
-              backgroundClip: 'text'
-            }}>Across Industries</span>
+            Solutions <span style={{ fontWeight: 700, color: 'var(--primary)' }}>Across Industries</span>
           </h2>
           
           <p style={{ 
-            fontSize: 16, 
+            fontSize: 18, 
             color: 'var(--text2)', 
             maxWidth: 640, 
             margin: '0 auto', 
-            lineHeight: 1.75 
+            lineHeight: 1.6,
+            fontWeight: 400
           }}>
             We deliver tailored solutions for diverse sectors, each designed to solve real-world challenges and drive business growth.
           </p>
         </motion.div>
 
-        {/* Industries Grid */}
+        {/* Industries Grid - Clean Cards */}
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-          gap: 24 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', 
+          gap: 20 
         }} className="industries-grid">
           {industries.map((industry, i) => (
             <motion.div
               key={industry.name}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.1 + i * 0.1 }}
+              transition={{ duration: 0.5, delay: 0.1 * i }}
               style={{
                 background: 'var(--card)',
-                border: '1px solid var(--b1)',
-                borderRadius: 16,
+                border: '1px solid var(--border)',
+                borderRadius: 12,
                 overflow: 'hidden',
-                transition: 'all 0.3s',
+                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                 cursor: 'pointer'
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.borderColor = 'rgba(255,107,0,0.4)'
-                e.currentTarget.style.transform = 'translateY(-8px)'
-                e.currentTarget.style.boxShadow = '0 12px 48px rgba(255,107,0,0.15)'
+                e.currentTarget.style.transform = 'translateY(-4px)'
+                e.currentTarget.style.boxShadow = 'var(--shadow-md)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'var(--b1)'
                 e.currentTarget.style.transform = 'translateY(0)'
                 e.currentTarget.style.boxShadow = 'none'
               }}
@@ -120,9 +115,9 @@ export default function Industries() {
               {/* Image Container */}
               <div style={{ 
                 position: 'relative', 
-                height: 220, 
+                height: 200, 
                 overflow: 'hidden',
-                background: 'linear-gradient(135deg, #1a1a1c, #2a2a2c)'
+                background: 'var(--bg2)'
               }}>
                 <img 
                   src={industry.image} 
@@ -131,50 +126,51 @@ export default function Industries() {
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
-                    transition: 'transform 0.3s'
+                    transition: 'transform 0.3s ease'
                   }}
-                  onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.1)'}
+                  onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
                   onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
                   onError={(e) => {
-                    // Fallback gradient if image not found
                     e.currentTarget.style.display = 'none'
-                    e.currentTarget.parentElement.style.background = 'linear-gradient(135deg, #ff6b00, #ffb800)'
+                    e.currentTarget.parentElement.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))'
                   }}
                 />
                 
-                {/* Overlay Gradient */}
+                {/* Subtle Overlay */}
                 <div style={{
                   position: 'absolute',
                   bottom: 0,
                   left: 0,
                   right: 0,
-                  height: '60%',
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)'
+                  height: '50%',
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)',
+                  pointerEvents: 'none'
                 }} />
                 
                 {/* Industry Name on Image */}
                 <h3 style={{
                   position: 'absolute',
                   bottom: 16,
-                  left: 20,
-                  fontFamily: "'Space Grotesk',sans-serif",
-                  fontSize: 28,
-                  fontWeight: 800,
+                  left: 16,
+                  fontSize: 24,
+                  fontWeight: 600,
                   color: 'white',
                   margin: 0,
-                  textShadow: '0 2px 8px rgba(0,0,0,0.5)'
+                  textShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                  letterSpacing: '-0.3px'
                 }}>
                   {industry.name}
                 </h3>
               </div>
 
               {/* Content */}
-              <div style={{ padding: 24 }}>
+              <div style={{ padding: 20 }}>
                 <p style={{ 
                   fontSize: 14, 
                   color: 'var(--text2)', 
-                  lineHeight: 1.6,
-                  margin: 0
+                  lineHeight: 1.5,
+                  margin: 0,
+                  fontWeight: 400
                 }}>
                   {industry.description}
                 </p>
@@ -188,6 +184,7 @@ export default function Industries() {
         @media(max-width: 768px) {
           .industries-grid {
             grid-template-columns: 1fr !important;
+            gap: 16px !important;
           }
         }
       `}</style>
