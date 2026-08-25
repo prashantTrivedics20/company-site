@@ -138,7 +138,7 @@ export default function App() {
       <Solutions />       {/* Capability columns */}
       <WorkShowcase />    {/* Technical areas with imagery */}
       <RealProducts />    {/* Case-study style project cards */}
-      <Industries />      {/* Premium dark carousel */}
+      <Industries />      {/* Premium dark infinite carousel */}
       <TechStack />       {/* Dark-panel tech grid */}
       <WhyUs />           {/* Why us + strength cards */}
       <Process />         {/* Timeline steps */}
