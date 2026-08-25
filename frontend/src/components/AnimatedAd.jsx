@@ -1,87 +1,217 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { useState, useEffect } from 'react'
 
-function AdCard({ grad, icon, title, sub, cta, delay, stats }) {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true })
+const columns = [
+  {
+    category: 'Web & Mobile',
+    accent: '#10b981',
+    icon: '🌐',
+    items: [
+      {
+        title: 'Web Applications',
+        desc: 'React-based SPAs and multi-page apps built for performance, SEO, and long-term maintainability.',
+      },
+      {
+        title: 'SaaS Platforms',
+        desc: 'Multi-tenant platforms with user management, subscription flows, and admin controls.',
+      },
+      {
+        title: 'Internal Tools',
+        desc: 'Custom dashboards, CRMs, and operational tools that replace spreadsheet-based workflows.',
+      },
+    ],
+  },
+  {
+    category: 'AI & Automation',
+    accent: '#8b5cf6',
+    icon: '🤖',
+    items: [
+      {
+        title: 'RAG Applications',
+        desc: 'Retrieval-augmented generation systems that let users query your business knowledge base.',
+      },
+      {
+        title: 'AI Assistants',
+        desc: 'Context-aware assistants trained on your products, documentation, or internal processes.',
+      },
+      {
+        title: 'Agentic Systems',
+        desc: 'LangGraph-based agents that can reason, plan, and execute multi-step tasks autonomously.',
+      },
+    ],
+  },
+  {
+    category: 'Backend & Infrastructure',
+    accent: '#0ea5e9',
+    icon: '⚙️',
+    items: [
+      {
+        title: 'APIs & Integrations',
+        desc: 'Secure REST APIs and third-party integrations with payment gateways, CRMs, and data providers.',
+      },
+      {
+        title: 'Data Pipelines',
+        desc: 'Background processing, ETL workflows, and scheduled data synchronization systems.',
+      },
+      {
+        title: 'Cloud Infrastructure',
+        desc: 'AWS-based environments with Docker containers, CI/CD pipelines, and monitoring.',
+      },
+    ],
+  },
+]
+
+export default function Solutions() {
+  const [ref, inView] = useInView({ threshold: 0.06, triggerOnce: true })
+
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, scale: 0.92 }} animate={inView ? { opacity: 1, scale: 1 } : {}} transition={{ delay, duration: 0.5 }}
-      style={{ background: grad, borderRadius: 24, padding: 36, position: 'relative', overflow: 'hidden', cursor: 'pointer' }}
-      whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-      <div style={{ position: 'absolute', top: -30, right: -30, width: 180, height: 180, background: 'rgba(255,255,255,0.08)', borderRadius: '50%' }} />
-      <div style={{ position: 'absolute', bottom: -40, left: -20, width: 140, height: 140, background: 'rgba(255,255,255,0.05)', borderRadius: '50%' }} />
-      <div style={{ fontSize: 40, marginBottom: 16 }}>{icon}</div>
-      <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 22, fontWeight: 800, color: '#fff', marginBottom: 8 }}>{title}</h3>
-      <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, marginBottom: 20 }}>{sub}</p>
-      {stats && (
-        <div style={{ display: 'flex', gap: 16, marginBottom: 20 }}>
-          {stats.map(s => (
-            <div key={s.label} style={{ background: 'rgba(255,255,255,0.15)', borderRadius: 10, padding: '8px 14px', textAlign: 'center' }}>
-              <div style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>{s.val}</div>
-              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{s.label}</div>
-            </div>
+    <section id="solutions" style={{ padding: '96px 0', background: 'var(--bg)', overflow: 'hidden' }}>
+      <div className="container">
+
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.38 }}
+          style={{
+            display: 'flex', alignItems: 'flex-end',
+            justifyContent: 'space-between', flexWrap: 'wrap', gap: 24,
+            marginBottom: 56,
+          }}
+        >
+          <div style={{ maxWidth: 560 }}>
+            <span className="section-label">Capabilities</span>
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 42px)', fontWeight: 700, marginBottom: 14, lineHeight: 1.18 }}>
+              Solutions we deliver
+            </h2>
+            <p style={{ fontSize: 16, color: 'var(--text2)', lineHeight: 1.7 }}>
+              Whether you need a standalone feature or an end-to-end product,
+              here's what we regularly build and deploy in production.
+            </p>
+          </div>
+        </motion.div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }} className="solutions-grid">
+          {columns.map((col, ci) => (
+            <motion.div
+              key={col.category}
+              initial={{ opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: ci * 0.1, duration: 0.42 }}
+              style={{
+                background: 'var(--card)',
+                border: '1px solid var(--border)',
+                borderRadius: 16,
+                overflow: 'hidden',
+                transition: 'all 0.22s ease',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = col.accent + '44'
+                e.currentTarget.style.boxShadow = `0 16px 40px ${col.accent}10`
+                e.currentTarget.style.transform = 'translateY(-3px)'
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = 'var(--border)'
+                e.currentTarget.style.boxShadow = 'none'
+                e.currentTarget.style.transform = 'translateY(0)'
+              }}
+            >
+              {/* Column header */}
+              <div style={{
+                padding: '20px 22px 18px',
+                borderBottom: `2px solid ${col.accent}`,
+                background: `${col.accent}08`,
+                display: 'flex', alignItems: 'center', gap: 10,
+              }}>
+                <div style={{
+                  width: 36, height: 36, borderRadius: 9,
+                  background: `${col.accent}20`, border: `1px solid ${col.accent}33`,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: 18,
+                }}>
+                  {col.icon}
+                </div>
+                <h3 style={{
+                  fontSize: 13, fontWeight: 700, color: col.accent,
+                  textTransform: 'uppercase', letterSpacing: '0.5px',
+                }}>
+                  {col.category}
+                </h3>
+              </div>
+
+              {/* Items */}
+              <div style={{ padding: '18px 22px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {col.items.map((item, ii) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={inView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: ci * 0.1 + ii * 0.07 + 0.12, duration: 0.32 }}
+                    style={{
+                      padding: '14px 16px',
+                      background: 'var(--bg2)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 10,
+                      transition: 'all 0.18s ease',
+                      cursor: 'default',
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.borderColor = col.accent + '44'
+                      e.currentTarget.style.background = `${col.accent}08`
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.borderColor = 'var(--border)'
+                      e.currentTarget.style.background = 'var(--bg2)'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: col.accent, flexShrink: 0 }} />
+                      <h4 style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)' }}>
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p style={{ fontSize: 13, color: 'var(--text2)', lineHeight: 1.55, paddingLeft: 14 }}>
+                      {item.desc}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
-      )}
-      <a href="#contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.2)', backdropFilter: 'blur(8px)', color: '#fff', padding: '10px 22px', borderRadius: 100, fontSize: 13, fontWeight: 700, border: '1px solid rgba(255,255,255,0.3)', transition: 'background 0.2s' }}
-        onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.3)'}
-        onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.2)'}>
-        {cta} <i className="fa-solid fa-arrow-right" />
-      </a>
-    </motion.div>
-  )
-}
 
-function CounterAd() {
-  const [ref, inView] = useInView({ threshold: 0.3, triggerOnce: true })
-  const [counts, setCounts] = useState([0, 0, 0, 0])
-  const targets = [5, 2, 100, 10]
-  const labels = ['Live Products', 'Years Experience', 'Daily Active Users', 'API Integrations']
-  const colors = ['#ff6b00', '#00d4aa', '#ffb800', '#00d4aa']
-
-  useEffect(() => {
-    if (!inView) return
-    targets.forEach((target, i) => {
-      let current = 0
-      const step = target / 60
-      const timer = setInterval(() => {
-        current = Math.min(current + step, target)
-        setCounts(prev => { const n = [...prev]; n[i] = Math.floor(current); return n })
-        if (current >= target) clearInterval(timer)
-      }, 25)
-    })
-  }, [inView])
-
-  return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3 }}
-      style={{ background: 'var(--card)', border: '1px solid var(--b1)', borderRadius: 24, padding: 36, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 24 }}>
-      <div style={{ gridColumn: '1/-1', marginBottom: 8 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: '#00d4aa', marginBottom: 8 }}>📊 Our Numbers</div>
-        <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 22, fontWeight: 800 }}>Results That Speak</h3>
-      </div>
-      {targets.map((_, i) => (
-        <div key={i} style={{ textAlign: 'center', padding: '16px', background: 'var(--bg3)', borderRadius: 14, border: `1px solid ${colors[i]}22` }}>
-          <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 36, fontWeight: 800, background: `linear-gradient(135deg,${colors[i]},${colors[(i+1)%4]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', display: 'inline-block' }}>
-            {counts[i]}{i === 0 ? '+' : i === 1 ? '+' : i === 2 ? 'x' : '+'}
+        {/* CTA strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.35, duration: 0.35 }}
+          style={{
+            marginTop: 40, padding: '26px 32px',
+            background: 'var(--primary-light)',
+            border: '1px solid rgba(26,115,232,0.15)',
+            borderRadius: 12,
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            flexWrap: 'wrap', gap: 20,
+          }}
+        >
+          <div>
+            <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>
+              Not sure which solution fits your need?
+            </p>
+            <p style={{ fontSize: 14, color: 'var(--text2)' }}>
+              Describe your problem and we'll help you figure out the right approach.
+            </p>
           </div>
-          <div style={{ fontSize: 12, color: 'var(--text2)', fontWeight: 600, marginTop: 4 }}>{labels[i]}</div>
-        </div>
-      ))}
-    </motion.div>
-  )
-}
-
-export default function AnimatedAd() {
-  return (
-    <section style={{ padding: '0 24px 100px', position: 'relative', zIndex: 1 }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20 }} className="ad-grid">
-          <AdCard delay={0} grad="linear-gradient(135deg,#ff6b00,#ff4d6d)" icon="🤖" title="Launch Your AI Chatbot" sub="Handle 100+ customer queries automatically. Never miss a lead again." cta="Build My Bot" stats={[{val:'80%',label:'Less Support'},{val:'24/7',label:'Active'},{val:'3x',label:'More Leads'}]} />
-          <AdCard delay={0.1} grad="linear-gradient(135deg,#ffb800,#00d4aa)" icon="🌐" title="Get a Website That Sells" sub="Mobile-first, SEO-ready, blazing fast. Delivered in 7–14 days." cta="Start Now" stats={[{val:'95+',label:'PageSpeed'},{val:'220%',label:'More Leads'},{val:'14d',label:'Delivery'}]} />
-          <CounterAd />
-        </div>
+          <a href="#contact" className="btn btn-primary" style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
+            Let's talk
+          </a>
+        </motion.div>
       </div>
-      <style>{`@media(max-width:1024px){.ad-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:640px){.ad-grid{grid-template-columns:1fr!important}}`}</style>
+
+      <style>{`
+        @media (max-width: 960px)  { .solutions-grid { grid-template-columns: 1fr 1fr !important; } }
+        @media (max-width: 620px)  { .solutions-grid { grid-template-columns: 1fr !important; } }
+      `}</style>
     </section>
   )
 }

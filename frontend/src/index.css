@@ -1,57 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+/* ─────────────────────────────────────────────
+   Reset
+───────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* ─────────────────────────────────────────────
+   Design tokens — light mode
+───────────────────────────────────────────── */
 :root {
-  /* Clean, Professional Palette - FAANG Style */
-  --primary: #1a73e8;
-  --primary-hover: #1557b0;
-  --secondary: #34a853;
-  --accent: #fbbc04;
-  --danger: #ea4335;
-  
-  /* Neutral Grays - Google/Microsoft Style */
-  --bg: #ffffff;
-  --bg2: #f8f9fa;
-  --bg3: #e8eaed;
-  --card: #ffffff;
-  --border: #dadce0;
-  
-  /* Text */
-  --text: #202124;
-  --text2: #5f6368;
-  --text3: #80868b;
-  
-  /* Shadows - Subtle like FAANG */
-  --shadow-sm: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
-  --shadow-md: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
-  --shadow-lg: 0 2px 6px 2px rgba(60,64,67,.15), 0 8px 24px 4px rgba(60,64,67,.15);
+  --primary:        #1a73e8;
+  --primary-hover:  #1557b0;
+  --primary-light:  rgba(26,115,232,0.08);
+  --secondary:      #34a853;
+  --accent:         #fbbc04;
+
+  --bg:     #ffffff;
+  --bg2:    #f8f9fa;
+  --bg3:    #f1f3f4;
+  --card:   #ffffff;
+
+  --border:       #e2e8f0;
+  --border-hover: #c8cdd4;
+
+  --text:   #1a202c;
+  --text2:  #4a5568;
+  --text3:  #718096;
+
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,.08), 0 1px 2px -1px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -2px rgba(0,0,0,.07);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.07), 0 4px 6px -4px rgba(0,0,0,.05);
+  --shadow-xl: 0 20px 48px -8px rgba(0,0,0,.10), 0 8px 16px -4px rgba(0,0,0,.06);
 }
 
-/* Dark Mode Support */
+/* ─────────────────────────────────────────────
+   Dark mode
+───────────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #202124;
-    --bg2: #292a2d;
-    --bg3: #35363a;
-    --card: #292a2d;
-    --border: #3c4043;
-    --text: #e8eaed;
-    --text2: #9aa0a6;
-    --text3: #5f6368;
+    --bg:     #0f1117;
+    --bg2:    #161b27;
+    --bg3:    #1e2535;
+    --card:   #161b27;
+
+    --border:       #2d3748;
+    --border-hover: #4a5568;
+
+    --text:   #f7fafc;
+    --text2:  #a0aec0;
+    --text3:  #718096;
+
+    --primary-light: rgba(26,115,232,0.12);
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ─────────────────────────────────────────────
+   Base
+───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -61,16 +74,16 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Roboto', sans-serif;
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--text);
+  letter-spacing: -0.015em;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+img { max-width: 100%; display: block; }
 
 button {
   font-family: inherit;
@@ -79,126 +92,198 @@ button {
   outline: none;
 }
 
-ul {
-  list-style: none;
+/* ─────────────────────────────────────────────
+   Accessibility
+───────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-/* Selection */
 ::selection {
-  background: rgba(26, 115, 232, 0.2);
+  background: rgba(26,115,232,0.15);
   color: var(--text);
 }
 
-/* Scrollbar - Minimal like Google */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* ─────────────────────────────────────────────
+   Scrollbar
+───────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text3);
-}
-
-/* Container */
+/* ─────────────────────────────────────────────
+   Layout
+───────────────────────────────────────────── */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Google-style Button */
+/* ─────────────────────────────────────────────
+   Buttons
+───────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 24px;
-  border-radius: 4px;
-  font-weight: 500;
+  border-radius: 7px;
+  font-weight: 600;
   font-size: 14px;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.18s ease;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: 0.01em;
 }
 
 .btn-primary {
   background: var(--primary);
-  color: white;
-  box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(26,115,232,.25);
 }
-
 .btn-primary:hover {
   background: var(--primary-hover);
-  box-shadow: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+  box-shadow: 0 6px 16px rgba(26,115,232,.32);
+  transform: translateY(-1px);
 }
+.btn-primary:active { transform: translateY(0); }
 
 .btn-secondary {
   background: transparent;
-  color: var(--primary);
-  border: 1px solid var(--border);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
-
 .btn-secondary:hover {
   background: var(--bg2);
+  border-color: var(--border-hover);
 }
 
-/* Card - Material Design Style */
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  padding: 10px 0;
+}
+.btn-ghost:hover { color: var(--primary-hover); }
+
+/* ─────────────────────────────────────────────
+   Cards
+───────────────────────────────────────────── */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 24px;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
-
 .card:hover {
   box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
 }
 
-/* Animations - Subtle like FAANG */
+/* ─────────────────────────────────────────────
+   Section label
+───────────────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ─────────────────────────────────────────────
+   Premium motion system
+   — Used for section reveals and image zoom
+───────────────────────────────────────────── */
+
+/* Fade up — applied via Framer Motion, but also available as CSS class */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-16px); }
-  to { opacity: 1; transform: translateX(0); }
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
+/* Pulse (dot indicators) */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  50%       { opacity: 0.4; }
 }
 
-/* Utility Classes */
-.text-center { text-align: center; }
-.text-primary { color: var(--primary); }
-.text-secondary { color: var(--text2); }
-.mb-1 { margin-bottom: 8px; }
-.mb-2 { margin-bottom: 16px; }
-.mb-3 { margin-bottom: 24px; }
-.mb-4 { margin-bottom: 32px; }
+/* Shimmer (skeleton) */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
 
-/* Responsive */
+/* Image hover zoom — apply to img inside a clip container */
+.img-zoom {
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom:hover { transform: scale(1.05); }
+
+/* Section transition — subtle bottom shadow for dark → light transitions */
+.section-dark-to-light {
+  box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 1;
+}
+
+/* Card hover lift — utility class */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ─────────────────────────────────────────────
+   Utility
+───────────────────────────────────────────── */
+.text-center  { text-align: center; }
+.text-primary { color: var(--primary); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .container {
-    padding: 0 16px;
-  }
-  
-  h1 {
-    font-size: 32px !important;
-  }
-  
-  h2 {
-    font-size: 28px !important;
+  .container { padding: 0 16px; }
+  h1 { font-size: 28px !important; line-height: 1.2 !important; }
+  h2 { font-size: 24px !important; }
+}
+
+/* Reduced motion — respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto   !important;
   }
 }

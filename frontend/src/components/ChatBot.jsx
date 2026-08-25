@@ -8,7 +8,7 @@ const QUICK_REPLIES = ['💰 Pricing', '🛠️ Services', '📞 Contact', '⏱�
 
 export default function ChatBot() {
   const [open, setOpen] = useState(false)
-  const [msgs, setMsgs] = useState([{ role: 'bot', text: "Hi! 👋 I'm Nexaura's AI assistant. I can help with services, pricing, or connect you with Prashant. What can I help you with?" }])
+  const [msgs, setMsgs] = useState([{ role: 'bot', text: "Hi! 👋 I'm the Nexaura assistant. I can answer questions about our services, pricing, or how to get started. What can I help you with?" }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const bodyRef = useRef(null)
@@ -36,16 +36,18 @@ export default function ChatBot() {
       console.error('❌ Chat error:', error)
       // Fallback responses
       const lower = msg.toLowerCase()
-      let reply = "Thanks for reaching out! Please contact Prashant at +91 7991 666 248"
+      let reply = "Thanks for reaching out. Use the contact form on this page and we'll respond within 24 hours."
       
-      if (lower.includes('price') || lower.includes('pricing')) {
-        reply = "Our pricing:\n\nWebsite: from ₹12,000\nAI Chatbot: from ₹10,000\nCustom Software: from ₹40,000\nMobile App: from ₹35,000\n\nWant a custom quote?"
-      } else if (lower.includes('service')) {
-        reply = "We offer:\n\nAI Chatbot Development\nCustom Software\nWebsite Development\nMobile Apps\nUI/UX Design\nAI Automation\n\nWhich interests you?"
-      } else if (lower.includes('contact')) {
-        reply = "Contact:\n\nPhone: +91 7991 666 248\nEmail: prashant.trivedi07991@gmail.com\nWhatsApp: wa.me/917991666248"
-      } else if (lower.includes('time')) {
-        reply = "Timelines:\n\nWebsite: 7-14 days\nChatbot: 5-10 days\nSoftware: 3-8 weeks\nMobile App: 4-8 weeks"
+      if (lower.includes('price') || lower.includes('pricing') || lower.includes('cost')) {
+        reply = "Our pricing:\n\nCustom Software: from ₹40,000\nAI Integration: from ₹20,000\nRAG Systems: from ₹45,000\nWeb Application: from ₹35,000\n\nAll projects start with a free written proposal. Use the contact form to get a quote."
+      } else if (lower.includes('service') || lower.includes('what do you')) {
+        reply = "We build:\n\nCustom Software Development\nAI & Generative AI systems\nWeb Applications\nBackend & API development\nBusiness Process Automation\nCloud & Infrastructure\n\nSee the Services section for full details."
+      } else if (lower.includes('contact') || lower.includes('reach') || lower.includes('email')) {
+        reply = "You can reach us via:\n\nEmail: nexaaurait@gmail.com\nPhone: +91 7991 666 248\nLinkedIn: linkedin.com/company/114344571\n\nOr use the contact form on this page — we respond within 24 hours."
+      } else if (lower.includes('time') || lower.includes('how long') || lower.includes('timeline')) {
+        reply = "Typical timelines:\n\nSimple web app: 2–3 weeks\nAI integration: 1–3 weeks\nCustom software MVP: 4–8 weeks\nFull product: 8–16 weeks\n\nTimelines depend on scope. We share detailed estimates in the proposal."
+      } else if (lower.includes('ai') || lower.includes('rag') || lower.includes('chatbot')) {
+        reply = "We build practical AI systems — RAG knowledge bases, LangGraph agents, LLM-powered features, and AI assistants. These are production-grade integrations, not demo bots.\n\nShare your use case via the contact form and we'll assess it."
       }
       
       console.log('✅ Using fallback reply:', reply)
