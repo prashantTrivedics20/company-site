@@ -1,21 +1,22 @@
 import { motion } from 'framer-motion'
 
-const capabilities = [
-  { label: 'Custom Software', icon: '⚙️' },
-  { label: 'AI & Generative AI', icon: '🤖' },
-  { label: 'Web Applications', icon: '🌐' },
-  { label: 'Backend & APIs', icon: '🔗' },
-  { label: 'SaaS Platforms', icon: '☁️' },
-  { label: 'Automation', icon: '⚡' },
+const WHAT = 'We build custom software, web applications, AI systems, and backend infrastructure.'
+const WHO  = 'For startups, SMBs, and product teams that need reliable technical execution.'
+const WHY  = 'Engineering-first. Business-focused. Delivered with documentation.'
+
+const metrics = [
+  { value: 'AI', sub: 'RAG · Agents · LLMs',       color: '#60a5fa' },
+  { value: 'API', sub: 'REST · Webhooks · Queues',  color: '#34d399' },
+  { value: 'SaaS', sub: 'Full-stack platforms',     color: '#a78bfa' },
+  { value: 'Cloud', sub: 'AWS · Docker · CI/CD',    color: '#fbbf24' },
 ]
 
-const techLogos = ['Node.js', 'React', 'TypeScript', 'Python', 'MongoDB', 'AWS', 'LangChain', 'Docker']
+const techStack = ['Node.js', 'React', 'TypeScript', 'Python', 'MongoDB', 'AWS', 'LangChain', 'Docker']
 
-const panels = [
-  { value: 'AI',    sub: 'RAG · Agents · LLMs',       color: '#60a5fa' },
-  { value: 'API',   sub: 'REST · Webhooks · Queues',   color: '#34d399' },
-  { value: 'SaaS',  sub: 'Full-stack platforms',       color: '#a78bfa' },
-  { value: 'Cloud', sub: 'AWS · Docker · CI/CD',       color: '#fbbf24' },
+const trustBadges = [
+  { icon: '✓', label: '5+ live products' },
+  { icon: '✓', label: 'Production AI systems' },
+  { icon: '✓', label: '24h response time' },
 ]
 
 export default function Hero() {
@@ -25,305 +26,214 @@ export default function Hero() {
       style={{ background: 'var(--bg)', paddingTop: 64, paddingBottom: 0, overflow: 'hidden' }}
     >
       <div
+        className="hero-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           minHeight: 'calc(100vh - 64px)',
-          maxHeight: 820,
+          maxHeight: 860,
         }}
-        className="hero-grid"
       >
         {/* ── Left: copy ── */}
         <div
+          className="hero-copy"
           style={{
             display: 'flex', flexDirection: 'column', justifyContent: 'center',
-            padding: '64px 52px 64px 0',
-            maxWidth: 620, marginLeft: 'auto',
+            padding: '64px 56px 64px 0',
+            maxWidth: 640, marginLeft: 'auto',
           }}
-          className="hero-copy"
         >
-          {/* Eyebrow */}
+          {/* Company type badge */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.4 }}
           >
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
               background: 'var(--primary-light)',
-              border: '1px solid rgba(26,115,232,0.18)',
-              padding: '6px 16px', borderRadius: 100, marginBottom: 24,
-              fontSize: 12, fontWeight: 600, color: 'var(--primary)', letterSpacing: '0.3px',
+              border: '1px solid rgba(26,115,232,0.2)',
+              padding: '6px 16px', borderRadius: 100, marginBottom: 28,
+              fontSize: 12, fontWeight: 600, color: 'var(--primary)',
             }}>
               <span style={{
                 width: 7, height: 7, borderRadius: '50%', background: '#34a853',
-                boxShadow: '0 0 0 3px rgba(52,168,83,0.18)',
                 animation: 'heroPulse 2.4s ease infinite',
               }} />
-              Software & AI Development Company
+              Software & AI Development Company — India
             </div>
           </motion.div>
 
-          {/* Headline */}
+          {/* Main headline — answers WHAT immediately */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
+            transition={{ duration: 0.5, delay: 0.07 }}
             style={{
-              fontSize: 'clamp(34px, 4vw, 60px)',
-              fontWeight: 800, marginBottom: 22,
-              lineHeight: 1.1, letterSpacing: '-0.026em',
+              fontSize: 'clamp(32px, 4vw, 58px)',
+              fontWeight: 800, marginBottom: 20,
+              lineHeight: 1.1, letterSpacing: '-0.025em',
               color: 'var(--text)',
             }}
           >
-            Scalable Software &{' '}
+            We build software &{' '}
             <span style={{ color: 'var(--primary)', position: 'relative', display: 'inline-block' }}>
-              AI Solutions
-              <svg
-                viewBox="0 0 220 8" fill="none"
-                aria-hidden="true"
-                style={{
-                  position: 'absolute', bottom: -5, left: 0,
-                  width: '100%', height: 8, overflow: 'visible',
-                }}
-              >
-                <path
-                  d="M2 6 C55 2 165 2 218 6"
-                  stroke="#1a73e8" strokeWidth="2.5"
-                  strokeLinecap="round" opacity="0.45"
-                />
+              AI systems
+              <svg viewBox="0 0 200 8" fill="none" aria-hidden="true"
+                style={{ position: 'absolute', bottom: -4, left: 0, width: '100%', height: 8 }}>
+                <path d="M2 6 C50 2 150 2 198 6" stroke="#1a73e8" strokeWidth="2.5"
+                  strokeLinecap="round" opacity="0.4"/>
               </svg>
             </span>
-            {' '}for Modern Businesses
+            {' '}that solve real business problems
           </motion.h1>
 
-          {/* Sub */}
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.15 }}
-            style={{
-              fontSize: 17, color: 'var(--text2)',
-              marginBottom: 36, lineHeight: 1.72,
-              fontWeight: 400, maxWidth: 520,
-            }}
-          >
-            We design and build reliable software — from custom web applications
-            and backend systems to AI-powered workflows and SaaS platforms —
-            that solve real business problems.
-          </motion.p>
-
-          {/* CTAs */}
+          {/* WHO + WHY — three crisp lines */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.22 }}
-            style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 44 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+            style={{ marginBottom: 36 }}
+          >
+            <p style={{ fontSize: 17, color: 'var(--text2)', lineHeight: 1.7, marginBottom: 0 }}>
+              {WHAT}
+            </p>
+            <p style={{ fontSize: 15, color: 'var(--text3)', lineHeight: 1.6, marginTop: 10 }}>
+              {WHO}
+            </p>
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 40 }}
           >
             <a
               href="#contact"
               className="btn btn-primary"
-              style={{ padding: '13px 32px', fontSize: 15, fontWeight: 700 }}
+              style={{ padding: '14px 34px', fontSize: 15, fontWeight: 700 }}
             >
               Start a Project
             </a>
             <a
-              href="#services"
+              href="#projects"
               className="btn btn-secondary"
-              style={{ padding: '13px 32px', fontSize: 15, fontWeight: 600 }}
+              style={{ padding: '14px 28px', fontSize: 15, fontWeight: 600 }}
             >
-              Explore Services
+              See Our Work
             </a>
           </motion.div>
 
-          {/* Capability pills */}
+          {/* Trust micro-badges */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.28 }}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}
           >
-            <p style={{
-              fontSize: 10, color: 'var(--text3)', fontWeight: 700,
-              letterSpacing: '0.7px', textTransform: 'uppercase', marginBottom: 12,
-            }}>
-              What we build
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-              {capabilities.map(c => (
-                <div
-                  key={c.label}
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    background: 'var(--bg2)', border: '1px solid var(--border)',
-                    borderRadius: 100, padding: '6px 13px',
-                    fontSize: 12, fontWeight: 500, color: 'var(--text2)',
-                    transition: 'all 0.15s ease',
-                    cursor: 'default',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = 'var(--primary)'
-                    e.currentTarget.style.color       = 'var(--primary)'
-                    e.currentTarget.style.background  = 'var(--primary-light)'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'var(--border)'
-                    e.currentTarget.style.color       = 'var(--text2)'
-                    e.currentTarget.style.background  = 'var(--bg2)'
-                  }}
-                >
-                  <span style={{ fontSize: 13 }}>{c.icon}</span>
-                  {c.label}
-                </div>
-              ))}
-            </div>
+            {trustBadges.map(b => (
+              <div key={b.label} style={{
+                display: 'flex', alignItems: 'center', gap: 6,
+                fontSize: 13, color: 'var(--text2)', fontWeight: 500,
+              }}>
+                <span style={{ color: 'var(--secondary)', fontWeight: 700 }}>{b.icon}</span>
+                {b.label}
+              </div>
+            ))}
           </motion.div>
         </div>
 
         {/* ── Right: dark visual panel ── */}
         <motion.div
-          initial={{ opacity: 0, x: 48 }}
+          className="hero-visual"
+          initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-          className="hero-visual"
           style={{
-            position: 'relative',
-            background: '#070c18',
+            position: 'relative', background: '#070c18',
             display: 'flex', flexDirection: 'column',
             justifyContent: 'center', alignItems: 'center',
-            padding: '56px 40px',
-            overflow: 'hidden',
+            padding: '56px 40px', overflow: 'hidden',
           }}
         >
-          {/* Background photo — very low opacity */}
-          <img
-            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=70&fit=crop&auto=format"
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            style={{
-              position: 'absolute', inset: 0,
-              width: '100%', height: '100%',
-              objectFit: 'cover', opacity: 0.14,
-            }}
+          {/* BG image */}
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=70&fit=crop&auto=format"
+            alt="" aria-hidden="true" loading="eager"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.12 }}
           />
+          {/* Grid overlay */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', inset: 0,
+            backgroundImage: 'linear-gradient(rgba(26,115,232,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(26,115,232,0.05) 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }} />
+          {/* Glow */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', top: '50%', left: '50%',
+            transform: 'translate(-50%,-50%)',
+            width: 520, height: 520, borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(26,115,232,0.12) 0%, transparent 68%)',
+          }} />
 
-          {/* Grid lines */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute', inset: 0,
-              backgroundImage: `
-                linear-gradient(rgba(26,115,232,0.055) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(26,115,232,0.055) 1px, transparent 1px)
-              `,
-              backgroundSize: '48px 48px',
-            }}
-          />
-
-          {/* Radial glow */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              top: '50%', left: '50%',
-              transform: 'translate(-50%,-50%)',
-              width: 540, height: 540, borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(26,115,232,0.13) 0%, transparent 68%)',
-            }}
-          />
-
-          {/* Content */}
           <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 400 }}>
 
-            <p style={{
-              fontSize: 10, fontWeight: 700, letterSpacing: '0.7px',
-              textTransform: 'uppercase', color: 'rgba(255,255,255,0.32)',
-              marginBottom: 24, textAlign: 'center',
+            {/* WHY — one clear statement on dark bg */}
+            <div style={{
+              background: 'rgba(26,115,232,0.1)',
+              border: '1px solid rgba(26,115,232,0.22)',
+              borderRadius: 10, padding: '16px 18px', marginBottom: 24,
+              textAlign: 'center',
             }}>
-              Technical Capabilities
-            </p>
+              <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)', lineHeight: 1.65 }}>
+                {WHY}
+              </p>
+            </div>
 
-            {/* Capability panels */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 13, marginBottom: 22 }}>
-              {panels.map((p, i) => (
-                <motion.div
-                  key={p.value}
-                  initial={{ opacity: 0, y: 12 }}
+            {/* Capability tiles */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 22 }}>
+              {metrics.map((m, i) => (
+                <motion.div key={m.value}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + i * 0.07, duration: 0.38 }}
+                  transition={{ delay: 0.38 + i * 0.07, duration: 0.35 }}
                   style={{
-                    background: 'rgba(255,255,255,0.048)',
+                    background: 'rgba(255,255,255,0.05)',
                     border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: 12, padding: '18px 18px',
-                    transition: 'all 0.2s ease',
-                    cursor: 'default',
+                    borderRadius: 11, padding: '16px',
+                    transition: 'all 0.2s ease', cursor: 'default',
                   }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background   = `${p.color}18`
-                    e.currentTarget.style.borderColor  = `${p.color}44`
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background  = 'rgba(255,255,255,0.048)'
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
-                  }}
+                  onMouseEnter={e => { e.currentTarget.style.background = `${m.color}16`; e.currentTarget.style.borderColor = `${m.color}40` }}
+                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)' }}
                 >
-                  <div style={{
-                    fontSize: 22, fontWeight: 800, color: p.color,
-                    marginBottom: 4, letterSpacing: '-0.5px',
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  }}>
-                    {p.value}
+                  <div style={{ fontSize: 20, fontWeight: 800, color: m.color, marginBottom: 3, letterSpacing: '-0.5px', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
+                    {m.value}
                   </div>
-                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.42)', fontWeight: 500, lineHeight: 1.4 }}>
-                    {p.sub}
+                  <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', fontWeight: 500, lineHeight: 1.4 }}>
+                    {m.sub}
                   </div>
                 </motion.div>
               ))}
             </div>
 
-            {/* Stack row */}
-            <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.07)',
-              borderRadius: 10, padding: '13px 15px', marginBottom: 20,
-            }}>
-              <p style={{
-                fontSize: 10, color: 'rgba(255,255,255,0.28)', fontWeight: 700,
-                letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 9,
-              }}>
-                Core Stack
+            {/* Core stack */}
+            <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 9, padding: '12px 14px', marginBottom: 18 }}>
+              <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.28)', fontWeight: 700, letterSpacing: '0.6px', textTransform: 'uppercase', marginBottom: 9 }}>
+                Core stack
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {techLogos.map(t => (
-                  <span
-                    key={t}
-                    style={{
-                      fontSize: 11, fontWeight: 500,
-                      color: 'rgba(255,255,255,0.52)',
-                      padding: '3px 8px', borderRadius: 4,
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      transition: 'color 0.15s',
-                      cursor: 'default',
-                    }}
+                {techStack.map(t => (
+                  <span key={t} style={{ fontSize: 11, fontWeight: 500, color: 'rgba(255,255,255,0.5)', padding: '3px 8px', borderRadius: 4, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.07)', transition: 'color 0.15s', cursor: 'default' }}
                     onMouseEnter={e => e.currentTarget.style.color = '#fff'}
-                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.52)'}
-                  >
-                    {t}
-                  </span>
+                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}
+                  >{t}</span>
                 ))}
               </div>
             </div>
 
-            {/* CTA nudge */}
             <div style={{ textAlign: 'center' }}>
-              <a
-                href="#contact"
-                style={{
-                  fontSize: 13, fontWeight: 600, color: '#60a5fa',
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  transition: 'gap 0.15s',
-                }}
+              <a href="#contact" style={{ fontSize: 13, fontWeight: 600, color: '#60a5fa', display: 'inline-flex', alignItems: 'center', gap: 6, transition: 'gap 0.15s' }}
                 onMouseEnter={e => e.currentTarget.style.gap = '10px'}
                 onMouseLeave={e => e.currentTarget.style.gap = '6px'}
               >
@@ -339,32 +249,20 @@ export default function Hero() {
 
       <style>{`
         @keyframes heroPulse {
-          0%,100% { box-shadow: 0 0 0 3px rgba(52,168,83,0.2); }
-          50%      { box-shadow: 0 0 0 6px rgba(52,168,83,0.07); }
+          0%,100% { box-shadow: 0 0 0 3px rgba(52,168,83,0.18); }
+          50%      { box-shadow: 0 0 0 6px rgba(52,168,83,0.06); }
         }
-
         @media (max-width: 900px) {
-          .hero-grid {
-            grid-template-columns: 1fr !important;
-            max-height: none !important;
-            min-height: auto !important;
-          }
-          .hero-copy {
-            padding: 88px 24px 52px !important;
-            max-width: 100% !important;
-            margin-left: 0 !important;
-          }
-          .hero-visual {
-            min-height: 360px;
-            padding: 44px 24px !important;
-          }
+          .hero-grid { grid-template-columns: 1fr !important; max-height: none !important; min-height: auto !important; }
+          .hero-copy { padding: 88px 24px 48px !important; max-width: 100% !important; margin-left: 0 !important; }
+          .hero-visual { min-height: 340px; padding: 40px 20px !important; }
         }
         @media (max-width: 640px) {
-          .hero-copy   { padding: 76px 16px 44px !important; }
-          .hero-visual { min-height: 300px; }
+          .hero-copy { padding: 76px 16px 40px !important; }
+          .hero-visual { min-height: 280px; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .hero-visual img { display: none; }
+          .hero-visual img { display: none !important; }
         }
       `}</style>
     </section>

@@ -1,42 +1,88 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
-const stacks = [
+/**
+ * Technology Ecosystem — organized by category, not a wall of logos.
+ * Each category has a clear role in the stack.
+ */
+const ecosystem = [
   {
-    label: 'AI & Machine Learning',
-    icon: '🧠',
-    accent: '#8b5cf6',
-    items: ['OpenAI GPT-4', 'LangChain', 'LangGraph', 'Google Gemini', 'Hugging Face', 'Vector DBs'],
-  },
-  {
-    label: 'Backend',
-    icon: '⚙️',
-    accent: '#0ea5e9',
-    items: ['Node.js', 'Express.js', 'TypeScript', 'Python', 'FastAPI', 'REST APIs'],
-  },
-  {
-    label: 'Frontend',
-    icon: '🖥️',
+    category: 'Frontend',
     accent: '#10b981',
-    items: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
+    icon: '🖥️',
+    desc: 'Modern reactive UIs built for performance and maintainability.',
+    technologies: [
+      { name: 'React', note: 'Primary' },
+      { name: 'TypeScript', note: 'All projects' },
+      { name: 'Next.js', note: 'SSR / SEO' },
+      { name: 'Vite', note: 'Build tool' },
+      { name: 'Tailwind CSS', note: 'Styling' },
+    ],
   },
   {
-    label: 'Databases',
-    icon: '🗄️',
+    category: 'Backend',
+    accent: '#1a73e8',
+    icon: '⚙️',
+    desc: 'Secure, scalable server-side systems and API design.',
+    technologies: [
+      { name: 'Node.js', note: 'Primary runtime' },
+      { name: 'Express.js', note: 'API framework' },
+      { name: 'TypeScript', note: 'Type safety' },
+      { name: 'Python', note: 'Data & AI' },
+      { name: 'FastAPI', note: 'Python APIs' },
+    ],
+  },
+  {
+    category: 'Data & Storage',
     accent: '#f59e0b',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'AWS S3'],
+    icon: '🗄️',
+    desc: 'The right database for the right data access pattern.',
+    technologies: [
+      { name: 'MongoDB', note: 'Document store' },
+      { name: 'MySQL', note: 'Relational' },
+      { name: 'PostgreSQL', note: 'Advanced relational' },
+      { name: 'Redis', note: 'Cache & queues' },
+      { name: 'AWS S3', note: 'File storage' },
+    ],
   },
   {
-    label: 'Cloud & DevOps',
-    icon: '☁️',
+    category: 'AI & Machine Learning',
+    accent: '#8b5cf6',
+    icon: '🧠',
+    desc: 'Practical AI that works in production, not just demos.',
+    technologies: [
+      { name: 'LangChain', note: 'AI orchestration' },
+      { name: 'LangGraph', note: 'Agent workflows' },
+      { name: 'OpenAI GPT', note: 'LLM provider' },
+      { name: 'Google Gemini', note: 'LLM provider' },
+      { name: 'Vector DBs', note: 'RAG retrieval' },
+    ],
+  },
+  {
+    category: 'Cloud & Infrastructure',
     accent: '#06b6d4',
-    items: ['AWS', 'Docker', 'GitHub Actions', 'Apache Kafka', 'WebSockets'],
+    icon: '☁️',
+    desc: 'Reliable deployment environments with CI/CD automation.',
+    technologies: [
+      { name: 'AWS', note: 'Primary cloud' },
+      { name: 'Docker', note: 'Containerization' },
+      { name: 'GitHub Actions', note: 'CI/CD' },
+      { name: 'Apache Kafka', note: 'Event streaming' },
+      { name: 'WebSockets', note: 'Real-time' },
+    ],
   },
   {
-    label: 'Architecture',
-    icon: '🏗️',
+    category: 'Architecture Patterns',
     accent: '#f97316',
-    items: ['Microservices', 'Event-driven', 'API Gateway', 'Queue systems', 'Background jobs'],
+    icon: '🏗️',
+    desc: 'Patterns applied based on scale and operational requirements.',
+    technologies: [
+      { name: 'Microservices', note: 'Scale' },
+      { name: 'Event-driven', note: 'Async systems' },
+      { name: 'Queue systems', note: 'Background jobs' },
+      { name: 'API Gateway', note: 'Routing layer' },
+      { name: 'JWT / OAuth', note: 'Auth patterns' },
+    ],
   },
 ]
 
@@ -46,37 +92,17 @@ export default function TechStack() {
   return (
     <section
       id="tech"
-      style={{
-        padding: '96px 0',
-        background: '#0a0f1e',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+      style={{ padding: '96px 0', background: '#070c18', position: 'relative', overflow: 'hidden' }}
     >
-      {/* Background decoration */}
-      <div style={{
+      {/* Background grid */}
+      <div aria-hidden="true" style={{
         position: 'absolute', inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(26,115,232,0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(26,115,232,0.05) 1px, transparent 1px)
-        `,
+        backgroundImage: 'linear-gradient(rgba(26,115,232,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(26,115,232,0.04) 1px, transparent 1px)',
         backgroundSize: '56px 56px',
-      }} aria-hidden="true" />
-
-      {/* Radial glow — top right */}
-      <div style={{
-        position: 'absolute', top: -120, right: -120,
-        width: 600, height: 600, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 65%)',
-        pointerEvents: 'none',
-      }} aria-hidden="true" />
-      {/* Radial glow — bottom left */}
-      <div style={{
-        position: 'absolute', bottom: -120, left: -120,
-        width: 500, height: 500, borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(26,115,232,0.1) 0%, transparent 65%)',
-        pointerEvents: 'none',
-      }} aria-hidden="true" />
+      }} />
+      {/* Glows */}
+      <div aria-hidden="true" style={{ position: 'absolute', top: -100, right: -100, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.09) 0%, transparent 65%)', pointerEvents: 'none' }} />
+      <div aria-hidden="true" style={{ position: 'absolute', bottom: -100, left: -100, width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(26,115,232,0.09) 0%, transparent 65%)', pointerEvents: 'none' }} />
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
 
@@ -85,116 +111,80 @@ export default function TechStack() {
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.38 }}
-          style={{
-            display: 'flex', alignItems: 'flex-end',
-            justifyContent: 'space-between', flexWrap: 'wrap', gap: 24,
-            marginBottom: 56,
-          }}
+          style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24, marginBottom: 52 }}
         >
           <div style={{ maxWidth: 560 }}>
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: 8,
-              background: 'rgba(26,115,232,0.12)',
-              border: '1px solid rgba(26,115,232,0.25)',
-              borderRadius: 100, padding: '5px 14px',
-              marginBottom: 16,
-              fontSize: 11, fontWeight: 700,
-              color: '#60a5fa', letterSpacing: '0.7px', textTransform: 'uppercase',
+              background: 'rgba(26,115,232,0.12)', border: '1px solid rgba(26,115,232,0.25)',
+              borderRadius: 100, padding: '5px 14px', marginBottom: 18,
+              fontSize: 11, fontWeight: 700, color: '#60a5fa', letterSpacing: '0.7px', textTransform: 'uppercase',
             }}>
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#60a5fa' }} />
-              Technology
+              Technology ecosystem
             </div>
-            <h2 style={{
-              fontSize: 'clamp(28px, 4vw, 42px)',
-              fontWeight: 800, color: '#f8fafc',
-              marginBottom: 14, lineHeight: 1.15, letterSpacing: '-0.02em',
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-            }}>
-              Built with production-grade technologies
+            <h2 style={{ fontSize: 'clamp(28px, 4vw, 42px)', fontWeight: 800, color: '#f8fafc', marginBottom: 14, lineHeight: 1.15, letterSpacing: '-0.022em', fontFamily: "'Plus Jakarta Sans',sans-serif" }}>
+              Organized by purpose, not by logo
             </h2>
             <p style={{ fontSize: 16, color: 'rgba(248,250,252,0.55)', lineHeight: 1.7 }}>
-              Every tool in our stack is chosen for reliability, ecosystem maturity,
-              and long-term maintainability — not because it's trending.
+              Every technology in our stack is production-tested and chosen for a specific role.
+              We select tools based on reliability and maintainability, not trends.
             </p>
           </div>
         </motion.div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }} className="tech-grid">
-          {stacks.map((s, i) => (
-            <motion.div
-              key={s.label}
+          {ecosystem.map((cat, i) => (
+            <motion.div key={cat.category}
               initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.06, duration: 0.38 }}
+              transition={{ delay: i * 0.07, duration: 0.38 }}
               style={{
                 background: 'rgba(255,255,255,0.04)',
                 border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 14, padding: '22px 20px',
-                transition: 'all 0.22s ease',
-                cursor: 'default',
-                position: 'relative',
-                overflow: 'hidden',
+                borderRadius: 14, overflow: 'hidden',
+                transition: 'all 0.22s ease', cursor: 'default',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.background = `${s.accent}14`
-                e.currentTarget.style.borderColor = `${s.accent}44`
-                e.currentTarget.style.transform = 'translateY(-3px)'
-                e.currentTarget.style.boxShadow = `0 12px 32px ${s.accent}18`
+                e.currentTarget.style.background   = `${cat.accent}12`
+                e.currentTarget.style.borderColor  = `${cat.accent}40`
+                e.currentTarget.style.transform    = 'translateY(-3px)'
+                e.currentTarget.style.boxShadow    = `0 12px 32px ${cat.accent}14`
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.04)'
+                e.currentTarget.style.background  = 'rgba(255,255,255,0.04)'
                 e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = 'none'
+                e.currentTarget.style.transform   = 'translateY(0)'
+                e.currentTarget.style.boxShadow   = 'none'
               }}
             >
-              {/* Subtle corner accent */}
+              {/* Category header */}
               <div style={{
-                position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-                background: `linear-gradient(90deg, ${s.accent}, transparent)`,
-                opacity: 0.6,
-                borderRadius: '14px 14px 0 0',
-              }} aria-hidden="true" />
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <div style={{
-                  width: 38, height: 38,
-                  background: `${s.accent}22`,
-                  border: `1px solid ${s.accent}33`,
-                  borderRadius: 9, display: 'flex', alignItems: 'center',
-                  justifyContent: 'center', fontSize: 18,
-                }}>
-                  {s.icon}
+                padding: '18px 20px 14px',
+                borderBottom: `2px solid ${cat.accent}`,
+                background: `${cat.accent}10`,
+                display: 'flex', alignItems: 'center', gap: 10,
+              }}>
+                <div style={{ width: 36, height: 36, borderRadius: 9, background: `${cat.accent}22`, border: `1px solid ${cat.accent}33`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0 }}>
+                  {cat.icon}
                 </div>
-                <h3 style={{ fontSize: 14, fontWeight: 600, color: '#e2e8f0' }}>{s.label}</h3>
+                <div>
+                  <h3 style={{ fontSize: 14, fontWeight: 700, color: cat.accent }}>{cat.category}</h3>
+                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.38)', lineHeight: 1.4, marginTop: 2 }}>{cat.desc}</p>
+                </div>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-                {s.items.map(item => (
-                  <span
-                    key={item}
-                    style={{
-                      background: 'rgba(255,255,255,0.07)',
-                      color: 'rgba(255,255,255,0.55)',
-                      fontSize: 12, fontWeight: 500,
-                      padding: '4px 10px', borderRadius: 5,
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      transition: 'all 0.15s',
-                      cursor: 'default',
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.background = `${s.accent}33`
-                      e.currentTarget.style.color = '#fff'
-                      e.currentTarget.style.borderColor = `${s.accent}55`
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.background = 'rgba(255,255,255,0.07)'
-                      e.currentTarget.style.color = 'rgba(255,255,255,0.55)'
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
-                    }}
-                  >
-                    {item}
-                  </span>
+              {/* Technology list */}
+              <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+                {cat.technologies.map(tech => (
+                  <div key={tech.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.75)' }}>
+                      {tech.name}
+                    </span>
+                    <span style={{ fontSize: 10, fontWeight: 500, color: cat.accent, background: `${cat.accent}14`, border: `1px solid ${cat.accent}25`, padding: '2px 8px', borderRadius: 100, whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      {tech.note}
+                    </span>
+                  </div>
                 ))}
               </div>
             </motion.div>
